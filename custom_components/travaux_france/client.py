@@ -41,7 +41,9 @@ def summarize_roadworks(events: list[dict[str, Any]], lat: float, lon: float, ra
 
 async def fetch_roadworks(session: Any, lat: float, lon: float, radius_km: float = 20.0) -> dict[str, Any]:
     """Fetch roadworks events from open-data endpoint."""
-    async with session.get(TRAVAUX_API_URL, timeout=15) as resp:
+    import aiohttp
+
+    async with session.get(TRAVAUX_API_URL, timeout=aiohttp.ClientTimeout(total=15)) as resp:
         resp.raise_for_status()
         payload = await resp.json()
     return summarize_roadworks(payload.get("events", []), lat, lon, radius_km)
