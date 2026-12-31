@@ -19,6 +19,17 @@ Track nearby French roadworks and traffic closures around your home coordinates.
 
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-travaux-france&category=integration)
 
+## Features
+
+- Active roadworks count, closures count, nearest roadwork distance (km), and nearest event sensors
+- Config flow with home coordinates and radius (km)
+- 30-minute polling with `aiohttp.ClientTimeout(total=15)`
+
+## Prerequisites
+
+- Home Assistant 2025.8.0 or newer
+- Outbound access to `tipi.bison-fute.gouv.fr` (Bison Futé open data)
+
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 
