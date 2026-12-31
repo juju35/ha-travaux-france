@@ -1,0 +1,21 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    uses: ./.github/workflows/lint.yml
+    permissions:
+      contents: read
+  validate:
+    uses: ./.github/workflows/validate.yml
+    permissions:
+      contents: read
+  hacs:
+    uses: ./.github/workflows/hacs.yml
+    permissions:
+      contents: read
