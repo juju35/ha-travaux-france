@@ -1,0 +1,10 @@
+{
+  "entity": {
+    "sensor": {
+      "roadworks_count": { "default": "mdi:road-variant" },
+      "closures_count": { "default": "mdi:road-block" },
+      "nearest_km": { "default": "mdi:map-marker-distance" },
+      "latest_event": { "default": "mdi:alert-octagon-outline" }
+    }
+  }
+}

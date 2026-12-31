@@ -1,0 +1,30 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Travaux Routiers France",
+        "data": {
+          "latitude": "Latitude",
+          "longitude": "Longitude",
+          "radius_km": "Rayon (km)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "roadworks_count": {
+        "name": "Travaux actifs"
+      },
+      "closures_count": {
+        "name": "Fermetures"
+      },
+      "nearest_km": {
+        "name": "Chantier le plus proche"
+      },
+      "latest_event": {
+        "name": "Événement le plus proche"
+      }
+    }
+  }
+}

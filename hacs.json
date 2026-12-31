@@ -1,0 +1,8 @@
+{
+  "name": "Roadworks France",
+  "content_in_root": false,
+  "render_readme": true,
+  "zip_release": true,
+  "filename": "travaux_france.zip",
+  "homeassistant": "2025.8.0"
+}
