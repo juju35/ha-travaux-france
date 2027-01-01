@@ -5,6 +5,4 @@ __pycache__/
 .venv/
 report/
 node_modules/
-# Assembled from src/<stem>/ by scripts/build-frontend.mjs
-custom_components/home_inventory/frontend/
 .ruff_cache/

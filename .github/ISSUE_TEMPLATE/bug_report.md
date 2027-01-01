@@ -23,14 +23,11 @@ If applicable, add screenshots to help explain your problem.
 
 **Environment:**
 - Home Assistant version:
-- Browser:
 - Marketplace version:
 - Integration version:
 
-**Card configuration (remove personal data):**
-```yaml
-type: custom:home-inventory-card
-```
+**Diagnostics:**
+Settings → Devices & services → the integration → ⋮ → Download diagnostics, attached here.
 
 **Additional context**
 Add any other context about the problem here. Include browser console errors if available (F12 → Console).
