@@ -2,28 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Roadworks France",
+        "title": "Lavori stradali in Francia",
+        "description": "Il punto e il raggio da seguire, al massimo {max}.",
         "data": {
-          "latitude": "Latitude",
-          "longitude": "Longitude",
-          "radius_km": "Radius (km)"
+          "location": "Zona"
         }
       }
+    },
+    "error": {
+      "cannot_connect": "Il servizio non risponde. Riprova più tardi.",
+      "radius_too_large": "Il raggio è troppo grande: al massimo {max}."
+    },
+    "abort": {
+      "already_configured": "Già configurato"
     }
   },
   "entity": {
     "sensor": {
       "roadworks_count": {
-        "name": "Active roadworks"
+        "name": "Lavori in corso"
       },
       "closures_count": {
-        "name": "Road closures"
+        "name": "Strade chiuse"
       },
       "nearest_km": {
-        "name": "Nearest roadwork"
+        "name": "Distanza dall'evento più vicino"
       },
-      "latest_event": {
-        "name": "Nearest event"
+      "nearest_event": {
+        "name": "Evento più vicino"
       }
     }
   }

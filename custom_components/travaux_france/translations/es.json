@@ -2,28 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Roadworks France",
+        "title": "Obras viales en Francia",
+        "description": "El punto y el radio que vigilar, {max} como máximo.",
         "data": {
-          "latitude": "Latitude",
-          "longitude": "Longitude",
-          "radius_km": "Radius (km)"
+          "location": "Zona"
         }
       }
+    },
+    "error": {
+      "cannot_connect": "El servicio no responde. Inténtalo más tarde.",
+      "radius_too_large": "El radio es demasiado grande: {max} como máximo."
+    },
+    "abort": {
+      "already_configured": "Ya está configurado"
     }
   },
   "entity": {
     "sensor": {
       "roadworks_count": {
-        "name": "Active roadworks"
+        "name": "Obras en curso"
       },
       "closures_count": {
-        "name": "Road closures"
+        "name": "Carreteras cortadas"
       },
       "nearest_km": {
-        "name": "Nearest roadwork"
+        "name": "Distancia al evento más cercano"
       },
-      "latest_event": {
-        "name": "Nearest event"
+      "nearest_event": {
+        "name": "Evento más cercano"
       }
     }
   }

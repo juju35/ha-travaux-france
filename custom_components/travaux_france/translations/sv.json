@@ -2,28 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Roadworks France",
+        "title": "Vägarbeten i Frankrike",
+        "description": "Punkten och radien att bevaka, högst {max}.",
         "data": {
-          "latitude": "Latitude",
-          "longitude": "Longitude",
-          "radius_km": "Radius (km)"
+          "location": "Område"
         }
       }
+    },
+    "error": {
+      "cannot_connect": "Tjänsten svarar inte. Försök igen senare.",
+      "radius_too_large": "Radien är för stor: högst {max}."
+    },
+    "abort": {
+      "already_configured": "Redan konfigurerad"
     }
   },
   "entity": {
     "sensor": {
       "roadworks_count": {
-        "name": "Active roadworks"
+        "name": "Pågående vägarbeten"
       },
       "closures_count": {
-        "name": "Road closures"
+        "name": "Avstängda vägar"
       },
       "nearest_km": {
-        "name": "Nearest roadwork"
+        "name": "Avstånd till närmaste händelse"
       },
-      "latest_event": {
-        "name": "Nearest event"
+      "nearest_event": {
+        "name": "Närmaste händelse"
       }
     }
   }

@@ -1,4 +1,4 @@
-"""DataUpdateCoordinator for Roadworks France."""
+"""DataUpdateCoordinator of Roadworks France."""
 
 from __future__ import annotations
 
@@ -6,28 +6,37 @@ import logging
 from datetime import timedelta
 from typing import Any
 
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import CONF_LATITUDE, CONF_LONGITUDE, CONF_RADIUS
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .client import fetch_roadworks
-from .const import CONF_LAT, CONF_LON, CONF_RADIUS_KM, DEFAULT_RADIUS_KM, DOMAIN, UPDATE_INTERVAL_MINUTES
+from .client import ApiError, fetch_roadworks
+from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
+type TravauxConfigEntry = ConfigEntry[TravauxCoordinator]
+
 
 class TravauxCoordinator(DataUpdateCoordinator[dict[str, Any]]):
-    """Polls French roadworks around home coordinates."""
+    """Reads the road events around a point."""
 
-    def __init__(self, hass: HomeAssistant, config: dict[str, Any]) -> None:
-        super().__init__(hass, _LOGGER, name=DOMAIN, update_interval=timedelta(minutes=UPDATE_INTERVAL_MINUTES))
-        self.lat = float(config[CONF_LAT])
-        self.lon = float(config[CONF_LON])
-        self.radius_km = float(config.get(CONF_RADIUS_KM, DEFAULT_RADIUS_KM))
+    config_entry: TravauxConfigEntry
+
+    def __init__(self, hass: HomeAssistant, entry: TravauxConfigEntry) -> None:
+        super().__init__(hass, _LOGGER, config_entry=entry, name=DOMAIN, update_interval=timedelta(minutes=30))
 
     async def _async_update_data(self) -> dict[str, Any]:
-        session = async_get_clientsession(self.hass)
+        area = self.config_entry.data
         try:
-            return await fetch_roadworks(session, self.lat, self.lon, self.radius_km)
-        except Exception as err:
-            raise UpdateFailed(f"Error fetching roadworks: {err}") from err
+            return await fetch_roadworks(
+                self.hass,
+                async_get_clientsession(self.hass),
+                area[CONF_LATITUDE],
+                area[CONF_LONGITUDE],
+                area[CONF_RADIUS],
+            )
+        except ApiError as err:
+            raise UpdateFailed(str(err)) from err

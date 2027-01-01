@@ -2,28 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Roadworks France",
+        "title": "Baustellen in Frankreich",
+        "description": "Der Punkt und der Radius, höchstens {max}.",
         "data": {
-          "latitude": "Latitude",
-          "longitude": "Longitude",
-          "radius_km": "Radius (km)"
+          "location": "Gebiet"
         }
       }
+    },
+    "error": {
+      "cannot_connect": "Der Dienst antwortet nicht. Versuche es später erneut.",
+      "radius_too_large": "Der Radius ist zu groß: höchstens {max}."
+    },
+    "abort": {
+      "already_configured": "Bereits eingerichtet"
     }
   },
   "entity": {
     "sensor": {
       "roadworks_count": {
-        "name": "Active roadworks"
+        "name": "Aktive Baustellen"
       },
       "closures_count": {
-        "name": "Road closures"
+        "name": "Gesperrte Straßen"
       },
       "nearest_km": {
-        "name": "Nearest roadwork"
+        "name": "Entfernung zum nächsten Ereignis"
       },
-      "latest_event": {
-        "name": "Nearest event"
+      "nearest_event": {
+        "name": "Nächstes Ereignis"
       }
     }
   }

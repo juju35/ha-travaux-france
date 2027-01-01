@@ -2,28 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Roadworks France",
+        "title": "Práce na silnicích ve Francii",
+        "description": "Bod a poloměr ke sledování, nejvýše {max}.",
         "data": {
-          "latitude": "Latitude",
-          "longitude": "Longitude",
-          "radius_km": "Radius (km)"
+          "location": "Oblast"
         }
       }
+    },
+    "error": {
+      "cannot_connect": "Služba neodpovídá. Zkuste to později.",
+      "radius_too_large": "Poloměr je příliš velký: nejvýše {max}."
+    },
+    "abort": {
+      "already_configured": "Již nakonfigurováno"
     }
   },
   "entity": {
     "sensor": {
       "roadworks_count": {
-        "name": "Active roadworks"
+        "name": "Probíhající práce"
       },
       "closures_count": {
-        "name": "Road closures"
+        "name": "Uzavřené silnice"
       },
       "nearest_km": {
-        "name": "Nearest roadwork"
+        "name": "Vzdálenost nejbližší události"
       },
-      "latest_event": {
-        "name": "Nearest event"
+      "nearest_event": {
+        "name": "Nejbližší událost"
       }
     }
   }

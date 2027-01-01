@@ -1,49 +1,133 @@
-"""Roadworks France open-data client and event summarizer."""
+"""Client of the road events of Bison Futé (DATEX II), on the national roads that are not under concession."""
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+from datetime import UTC, datetime
+from io import BytesIO
 from math import asin, cos, radians, sin, sqrt
 from typing import Any
+from xml.etree import ElementTree
 
-from .const import TRAVAUX_API_URL
+import aiohttp
+from homeassistant.core import HomeAssistant
+
+from .const import CLOSED, EVENTS_URL, MAX_BYTES, TIMEOUT, WORKS
+
+XSI_TYPE = "{http://www.w3.org/2001/XMLSchema-instance}type"
 
 
-def distance_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
-    """Great-circle distance in kilometers."""
-    dlat = radians(lat2 - lat1)
-    dlon = radians(lon2 - lon1)
+class ApiError(Exception):
+    """The service did not answer, or not with what was expected."""
+
+
+async def _read(session: aiohttp.ClientSession, url: str, params: Any = None) -> bytes:
+    """Read an answer, up to MAX_BYTES."""
+    try:
+        async with session.get(url, params=params, timeout=aiohttp.ClientTimeout(total=TIMEOUT)) as resp:
+            resp.raise_for_status()
+            body = bytearray()
+            async for chunk in resp.content.iter_chunked(65536):
+                body += chunk
+                if len(body) > MAX_BYTES:
+                    raise ApiError("The answer is too large")
+            return bytes(body)
+    except (aiohttp.ClientError, TimeoutError) as err:
+        raise ApiError(f"{type(err).__name__} from the service") from err
+
+
+def distance_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    """Great-circle distance in metres."""
+    dlat, dlon = radians(lat2 - lat1), radians(lon2 - lon1)
     a = sin(dlat / 2) ** 2 + cos(radians(lat1)) * cos(radians(lat2)) * sin(dlon / 2) ** 2
-    return 2 * 6371.0 * asin(sqrt(a))
+    return 2 * 6371000.0 * asin(sqrt(a))
 
 
-def summarize_roadworks(events: list[dict[str, Any]], lat: float, lon: float, radius_km: float) -> dict[str, Any]:
-    """Filter roadwork events within radius and summarize closures & nearest event."""
-    nearby: list[tuple[float, dict[str, Any]]] = []
-    for ev in events:
-        ev_lat = ev.get("latitude")
-        ev_lon = ev.get("longitude")
-        if ev_lat is None or ev_lon is None:
+def _named(element: ElementTree.Element, name: str) -> Iterator[ElementTree.Element]:
+    """The elements of a name, whatever their namespace."""
+    return (e for e in element.iter() if e.tag.rpartition("}")[2] == name)
+
+
+def _text(element: ElementTree.Element, name: str) -> str:
+    return next((e.text.strip() for e in _named(element, name) if e.text and e.text.strip()), "")
+
+
+def _time(element: ElementTree.Element, name: str) -> datetime | None:
+    try:
+        value = datetime.fromisoformat(_text(element, name))
+    except ValueError:
+        return None
+    return value if value.tzinfo else value.replace(tzinfo=UTC)
+
+
+def _places(element: ElementTree.Element) -> Iterator[tuple[float, float]]:
+    """Every point of an event, for the display or the location itself."""
+    for parent in element.iter():
+        found = {child.tag.rpartition("}")[2]: child.text for child in parent}
+        try:
+            yield float(found["latitude"]), float(found["longitude"])
+        except (KeyError, TypeError, ValueError):
             continue
-        dist = distance_km(lat, lon, float(ev_lat), float(ev_lon))
-        if dist <= radius_km:
-            nearby.append((dist, ev))
-    if not nearby:
-        return {"roadworks_count": 0, "closures_count": 0, "nearest_km": None, "latest_event": "none"}
-    nearby.sort(key=lambda item: item[0])
-    closures = sum(1 for _, ev in nearby if ev.get("closed") or str(ev.get("severity", "")).lower() == "high")
+
+
+def _title(record: ElementTree.Element) -> str:
+    """The road and what is said of the event: « N20 · … »."""
+    road = _text(record, "roadNumber")
+    road = road[:1] + road[1:].lstrip("0") if road[:1].isalpha() else road
+    said = [(_text(c, "commentType"), _text(c, "value")) for c in _named(record, "generalPublicComment")]
+    comment = next((value for kind, value in said if kind == "description" and value), "")
+    comment = comment or next((value for _, value in said if value), "")
+    return " · ".join(part for part in (road, comment) if part)[:255]
+
+
+def parse_events(data: bytes, now: datetime) -> list[dict[str, Any]]:
+    """The roadworks and the closed roads under way."""
+    # The publication has no document type: one would only bring entities to expand.
+    if b"<!DOCTYPE" in data or b"<!ENTITY" in data:
+        raise ApiError("Unexpected answer")
+    events = []
+    try:
+        for _, situation in ElementTree.iterparse(BytesIO(data)):
+            if situation.tag.rpartition("}")[2] != "situation":
+                continue
+            works = closed = False
+            title = ""
+            places: list[tuple[float, float]] = []
+            for record in _named(situation, "situationRecord"):
+                start, end = _time(record, "overallStartTime"), _time(record, "overallEndTime")
+                if (start and start > now) or (end and end < now) or _text(record, "validityStatus") == "suspended":
+                    continue
+                is_works = record.get(XSI_TYPE, "").rpartition(":")[2] in WORKS or any(
+                    cause.text == "roadMaintenance" for cause in _named(record, "causeType")
+                )
+                is_closed = any(kind.text in CLOSED for kind in _named(record, "roadOrCarriagewayOrLaneManagementType"))
+                if is_works or is_closed:
+                    works, closed = works or is_works, closed or is_closed
+                    title = title or _title(record)
+                    places += _places(record)
+            if places:
+                events.append({"works": works, "closed": closed, "title": title, "places": places})
+            situation.clear()
+    except ElementTree.ParseError as err:
+        raise ApiError("The answer is not XML") from err
+    return events
+
+
+def summarize(events: list[dict[str, Any]], lat: float, lon: float, radius: float) -> dict[str, Any]:
+    """What is within the radius, and the nearest of it."""
+    near = [(min(distance_m(lat, lon, *place) for place in event["places"]), event) for event in events]
+    near = sorted((item for item in near if item[0] <= radius), key=lambda item: item[0])
     return {
-        "roadworks_count": len(nearby),
-        "closures_count": closures,
-        "nearest_km": round(nearby[0][0], 1),
-        "latest_event": str(nearby[0][1].get("title") or nearby[0][1].get("road") or "roadwork"),
+        "roadworks_count": sum(event["works"] for _, event in near),
+        "closures_count": sum(event["closed"] for _, event in near),
+        "nearest_km": round(near[0][0] / 1000, 1) if near else None,
+        "nearest_event": near[0][1]["title"] or None if near else None,
     }
 
 
-async def fetch_roadworks(session: Any, lat: float, lon: float, radius_km: float = 20.0) -> dict[str, Any]:
-    """Fetch roadworks events from open-data endpoint."""
-    import aiohttp
-
-    async with session.get(TRAVAUX_API_URL, timeout=aiohttp.ClientTimeout(total=15)) as resp:
-        resp.raise_for_status()
-        payload = await resp.json()
-    return summarize_roadworks(payload.get("events", []), lat, lon, radius_km)
+async def fetch_roadworks(
+    hass: HomeAssistant, session: aiohttp.ClientSession, lat: float, lon: float, radius: float
+) -> dict[str, Any]:
+    """The file covers the whole country: it is read outside the event loop."""
+    data = await _read(session, EVENTS_URL)
+    return await hass.async_add_executor_job(lambda: summarize(parse_events(data, datetime.now(UTC)), lat, lon, radius))

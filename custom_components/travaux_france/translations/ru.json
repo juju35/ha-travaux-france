@@ -2,28 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Roadworks France",
+        "title": "Дорожные работы во Франции",
+        "description": "Точка и радиус наблюдения, не более {max}.",
         "data": {
-          "latitude": "Latitude",
-          "longitude": "Longitude",
-          "radius_km": "Radius (km)"
+          "location": "Область"
         }
       }
+    },
+    "error": {
+      "cannot_connect": "Служба не отвечает. Повторите попытку позже.",
+      "radius_too_large": "Радиус слишком велик: не более {max}."
+    },
+    "abort": {
+      "already_configured": "Уже настроено"
     }
   },
   "entity": {
     "sensor": {
       "roadworks_count": {
-        "name": "Active roadworks"
+        "name": "Текущие работы"
       },
       "closures_count": {
-        "name": "Road closures"
+        "name": "Закрытые дороги"
       },
       "nearest_km": {
-        "name": "Nearest roadwork"
+        "name": "Расстояние до ближайшего события"
       },
-      "latest_event": {
-        "name": "Nearest event"
+      "nearest_event": {
+        "name": "Ближайшее событие"
       }
     }
   }

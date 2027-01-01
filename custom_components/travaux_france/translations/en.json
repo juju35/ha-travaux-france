@@ -2,13 +2,19 @@
   "config": {
     "step": {
       "user": {
-        "title": "Roadworks France",
+        "title": "Roadworks in France",
+        "description": "The point and the radius to watch, at most {max}.",
         "data": {
-          "latitude": "Latitude",
-          "longitude": "Longitude",
-          "radius_km": "Radius (km)"
+          "location": "Area"
         }
       }
+    },
+    "error": {
+      "cannot_connect": "The service does not answer. Try again later.",
+      "radius_too_large": "The radius is too large: at most {max}."
+    },
+    "abort": {
+      "already_configured": "Already configured"
     }
   },
   "entity": {
@@ -17,12 +23,12 @@
         "name": "Active roadworks"
       },
       "closures_count": {
-        "name": "Road closures"
+        "name": "Closed roads"
       },
       "nearest_km": {
-        "name": "Nearest roadwork"
+        "name": "Nearest event distance"
       },
-      "latest_event": {
+      "nearest_event": {
         "name": "Nearest event"
       }
     }

@@ -1,12 +1,20 @@
-"""Constants for the Roadworks France integration."""
+"""Constants of the Roadworks France integration."""
 
 from typing import Final
 
 DOMAIN: Final = "travaux_france"
 VERSION: Final = "1.0.0"
-CONF_LAT: Final = "latitude"
-CONF_LON: Final = "longitude"
-CONF_RADIUS_KM: Final = "radius_km"
-DEFAULT_RADIUS_KM: Final = 20
-UPDATE_INTERVAL_MINUTES: Final = 30
-TRAVAUX_API_URL: Final = "https://tipi.bison-fute.gouv.fr/bison-fute-ouvert/api/v1/evenements"
+
+EVENTS_URL: Final = (
+    "https://tipi.bison-fute.gouv.fr/bison-fute-ouvert/publicationsDIR/Evenementiel-DIR/grt/RRN/content.xml"
+)
+ATTRIBUTION: Final = "Bison Futé, national roads open data"
+MAX_BYTES: Final = 30 * 1024 * 1024
+TIMEOUT: Final = 60
+
+# The names of DATEX II.
+WORKS: Final = frozenset({"Roadworks", "ConstructionWorks", "MaintenanceWorks"})
+CLOSED: Final = frozenset({"roadClosed", "carriagewayClosures"})
+
+DEFAULT_RADIUS_M: Final = 20_000
+MAX_RADIUS_M: Final = 100_000

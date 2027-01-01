@@ -2,28 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Roadworks France",
+        "title": "Ceļu darbi Francijā",
+        "description": "Vērojamais punkts un rādiuss, ne vairāk kā {max}.",
         "data": {
-          "latitude": "Latitude",
-          "longitude": "Longitude",
-          "radius_km": "Radius (km)"
+          "location": "Apgabals"
         }
       }
+    },
+    "error": {
+      "cannot_connect": "Pakalpojums neatbild. Mēģiniet vēlāk.",
+      "radius_too_large": "Rādiuss ir pārāk liels: ne vairāk kā {max}."
+    },
+    "abort": {
+      "already_configured": "Jau konfigurēts"
     }
   },
   "entity": {
     "sensor": {
       "roadworks_count": {
-        "name": "Active roadworks"
+        "name": "Notiekošie darbi"
       },
       "closures_count": {
-        "name": "Road closures"
+        "name": "Slēgti ceļi"
       },
       "nearest_km": {
-        "name": "Nearest roadwork"
+        "name": "Attālums līdz tuvākajam notikumam"
       },
-      "latest_event": {
-        "name": "Nearest event"
+      "nearest_event": {
+        "name": "Tuvākais notikums"
       }
     }
   }

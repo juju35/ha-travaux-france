@@ -2,28 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Roadworks France",
+        "title": "Vejarbejde i Frankrig",
+        "description": "Punktet og radiussen, der følges, højst {max}.",
         "data": {
-          "latitude": "Latitude",
-          "longitude": "Longitude",
-          "radius_km": "Radius (km)"
+          "location": "Område"
         }
       }
+    },
+    "error": {
+      "cannot_connect": "Tjenesten svarer ikke. Prøv igen senere.",
+      "radius_too_large": "Radiussen er for stor: højst {max}."
+    },
+    "abort": {
+      "already_configured": "Allerede konfigureret"
     }
   },
   "entity": {
     "sensor": {
       "roadworks_count": {
-        "name": "Active roadworks"
+        "name": "Igangværende vejarbejder"
       },
       "closures_count": {
-        "name": "Road closures"
+        "name": "Lukkede veje"
       },
       "nearest_km": {
-        "name": "Nearest roadwork"
+        "name": "Afstand til nærmeste hændelse"
       },
-      "latest_event": {
-        "name": "Nearest event"
+      "nearest_event": {
+        "name": "Nærmeste hændelse"
       }
     }
   }

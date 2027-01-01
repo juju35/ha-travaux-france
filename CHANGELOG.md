@@ -2,4 +2,11 @@
 
 ## 1.0.0 - 2026-12-31
 
-- Initial release with roadworks polling, config flow, 4 sensors, and 22-language translations.
+### Features
+- **4 sensors**: active roadworks, closed roads, nearest event distance, nearest event.
+- **What is under way now**: the works to come and those that are over are left out.
+- **Closures apart** from the other works.
+- **The nearest event**, with its road and its description.
+- **Several areas**: one device per area.
+- Update every 30 minutes.
+- Setup from the interface, diagnostics without personal data, 22 languages.

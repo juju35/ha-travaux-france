@@ -2,28 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Roadworks France",
+        "title": "Útépítések Franciaországban",
+        "description": "A figyelt pont és sugár, legfeljebb {max}.",
         "data": {
-          "latitude": "Latitude",
-          "longitude": "Longitude",
-          "radius_km": "Radius (km)"
+          "location": "Terület"
         }
       }
+    },
+    "error": {
+      "cannot_connect": "A szolgáltatás nem válaszol. Próbálja később.",
+      "radius_too_large": "A sugár túl nagy: legfeljebb {max}."
+    },
+    "abort": {
+      "already_configured": "Már be van állítva"
     }
   },
   "entity": {
     "sensor": {
       "roadworks_count": {
-        "name": "Active roadworks"
+        "name": "Folyamatban lévő munkák"
       },
       "closures_count": {
-        "name": "Road closures"
+        "name": "Lezárt utak"
       },
       "nearest_km": {
-        "name": "Nearest roadwork"
+        "name": "A legközelebbi esemény távolsága"
       },
-      "latest_event": {
-        "name": "Nearest event"
+      "nearest_event": {
+        "name": "Legközelebbi esemény"
       }
     }
   }

@@ -2,27 +2,33 @@
   "config": {
     "step": {
       "user": {
-        "title": "Travaux Routiers France",
+        "title": "Travaux routiers en France",
+        "description": "Le point et le rayon à surveiller, {max} au plus.",
         "data": {
-          "latitude": "Latitude",
-          "longitude": "Longitude",
-          "radius_km": "Rayon (km)"
+          "location": "Zone"
         }
       }
+    },
+    "error": {
+      "cannot_connect": "Le service ne répond pas. Réessayez plus tard.",
+      "radius_too_large": "Le rayon est trop grand : {max} au plus."
+    },
+    "abort": {
+      "already_configured": "Déjà configuré"
     }
   },
   "entity": {
     "sensor": {
       "roadworks_count": {
-        "name": "Travaux actifs"
+        "name": "Travaux en cours"
       },
       "closures_count": {
-        "name": "Fermetures"
+        "name": "Routes fermées"
       },
       "nearest_km": {
-        "name": "Chantier le plus proche"
+        "name": "Distance de l'événement le plus proche"
       },
-      "latest_event": {
+      "nearest_event": {
         "name": "Événement le plus proche"
       }
     }

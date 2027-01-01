@@ -2,28 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Roadworks France",
+        "title": "Lucrări rutiere în Franța",
+        "description": "Punctul și raza de urmărit, cel mult {max}.",
         "data": {
-          "latitude": "Latitude",
-          "longitude": "Longitude",
-          "radius_km": "Radius (km)"
+          "location": "Zonă"
         }
       }
+    },
+    "error": {
+      "cannot_connect": "Serviciul nu răspunde. Încercați mai târziu.",
+      "radius_too_large": "Raza este prea mare: cel mult {max}."
+    },
+    "abort": {
+      "already_configured": "Deja configurat"
     }
   },
   "entity": {
     "sensor": {
       "roadworks_count": {
-        "name": "Active roadworks"
+        "name": "Lucrări în curs"
       },
       "closures_count": {
-        "name": "Road closures"
+        "name": "Drumuri închise"
       },
       "nearest_km": {
-        "name": "Nearest roadwork"
+        "name": "Distanța până la cel mai apropiat eveniment"
       },
-      "latest_event": {
-        "name": "Nearest event"
+      "nearest_event": {
+        "name": "Cel mai apropiat eveniment"
       }
     }
   }

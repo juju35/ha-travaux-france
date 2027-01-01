@@ -2,28 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Roadworks France",
+        "title": "Οδικά έργα στη Γαλλία",
+        "description": "Το σημείο και η ακτίνα παρακολούθησης, έως {max}.",
         "data": {
-          "latitude": "Latitude",
-          "longitude": "Longitude",
-          "radius_km": "Radius (km)"
+          "location": "Περιοχή"
         }
       }
+    },
+    "error": {
+      "cannot_connect": "Η υπηρεσία δεν απαντά. Δοκιμάστε αργότερα.",
+      "radius_too_large": "Η ακτίνα είναι πολύ μεγάλη: έως {max}."
+    },
+    "abort": {
+      "already_configured": "Έχει ήδη ρυθμιστεί"
     }
   },
   "entity": {
     "sensor": {
       "roadworks_count": {
-        "name": "Active roadworks"
+        "name": "Έργα σε εξέλιξη"
       },
       "closures_count": {
-        "name": "Road closures"
+        "name": "Κλειστοί δρόμοι"
       },
       "nearest_km": {
-        "name": "Nearest roadwork"
+        "name": "Απόσταση πλησιέστερου συμβάντος"
       },
-      "latest_event": {
-        "name": "Nearest event"
+      "nearest_event": {
+        "name": "Πλησιέστερο συμβάν"
       }
     }
   }
