@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 - 2027-01-01
+
+### Fixes
+- **Integration icon**: a traffic cone with a road badge, in the common style of the integrations.
+
 ## 1.0.0 - 2026-12-31
 
 ### Features
