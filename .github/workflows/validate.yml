@@ -50,13 +50,28 @@ jobs:
     steps:
       - *checkout
 
+      # Latest Home Assistant: releases since 2026.3 need Python 3.14 (3.13 would resolve to 2026.2).
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.14"
 
+      # Use the resolved Core release's constraints for transitive dependencies such as habluetooth.
       - name: Install dependencies
-        run: pip install pytest
+        run: |
+          python -m pip install --dry-run --quiet --report "$RUNNER_TEMP/resolve.json" -r requirements_test.txt
+          HA=$(python - "$RUNNER_TEMP/resolve.json" <<'PY'
+          import json, sys
+          with open(sys.argv[1]) as report:
+              packages = json.load(report)["install"]
+          print(next(p["metadata"]["version"] for p in packages if p["metadata"]["name"].lower() == "homeassistant"))
+          PY
+          )
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/home-assistant/core/$HA/homeassistant/package_constraints.txt" -o "$RUNNER_TEMP/ha-constraints.txt"
+          python -m pip install -r requirements_test.txt "homeassistant==$HA" -c "$RUNNER_TEMP/ha-constraints.txt"
+
+      - name: Home Assistant version
+        run: python -c 'from homeassistant.const import __version__; print(f"::notice::Home Assistant {__version__}")'
 
       - name: Run tests
         run: pytest
@@ -72,8 +87,13 @@ jobs:
         with:
           python-version: "3.13"
 
+      # 0.13.269 pins homeassistant==2025.8.0, the minimum in hacs.json. Its cleanup check predates
+      # the shutdown thread of pycares 4.9+, which it would report as a leaked thread.
+      # With Core's own constraints too: what depends on them (habluetooth and the like) would follow its latest release.
       - name: Install dependencies
-        run: pip install pytest
+        run: |
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/home-assistant/core/2025.8.0/homeassistant/package_constraints.txt" -o "$RUNNER_TEMP/ha-constraints.txt"
+          pip install pytest-homeassistant-custom-component==0.13.269 "pycares<5" -c "$RUNNER_TEMP/ha-constraints.txt"
 
       - name: Run tests
         run: pytest
