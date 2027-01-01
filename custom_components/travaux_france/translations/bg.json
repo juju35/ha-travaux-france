@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Пътни ремонти във Франция",
+        "description": "Точката и радиусът за следене, най-много {max}.",
+        "data": {
+          "name": "Име",
+          "location": "Район"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Услугата не отговаря. Опитайте по-късно.",
+      "radius_too_large": "Радиусът е твърде голям: най-много {max}."
+    },
+    "abort": {
+      "already_configured": "Вече е конфигурирано"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "roadworks_count": {
+        "name": "Текущи ремонти"
+      },
+      "closures_count": {
+        "name": "Затворени пътища"
+      },
+      "nearest_km": {
+        "name": "Разстояние до най-близкото събитие"
+      },
+      "nearest_event": {
+        "name": "Най-близко събитие"
+      }
+    }
+  }
+}

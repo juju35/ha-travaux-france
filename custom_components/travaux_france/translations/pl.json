@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Roboty drogowe we Francji",
+        "description": "Punkt i promień do obserwacji, najwyżej {max}.",
+        "data": {
+          "name": "Nazwa",
+          "location": "Obszar"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Usługa nie odpowiada. Spróbuj później.",
+      "radius_too_large": "Promień jest za duży: najwyżej {max}."
+    },
+    "abort": {
+      "already_configured": "Już skonfigurowano"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "roadworks_count": {
+        "name": "Trwające roboty"
+      },
+      "closures_count": {
+        "name": "Zamknięte drogi"
+      },
+      "nearest_km": {
+        "name": "Odległość do najbliższego zdarzenia"
+      },
+      "nearest_event": {
+        "name": "Najbliższe zdarzenie"
+      }
+    }
+  }
+}

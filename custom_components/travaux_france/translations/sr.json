@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Радови на путу у Француској",
+        "description": "Тачка и полупречник за праћење, највише {max}.",
+        "data": {
+          "name": "Назив",
+          "location": "Подручје"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Услуга не одговара. Покушајте касније.",
+      "radius_too_large": "Полупречник је превелик: највише {max}."
+    },
+    "abort": {
+      "already_configured": "Већ је подешено"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "roadworks_count": {
+        "name": "Радови у току"
+      },
+      "closures_count": {
+        "name": "Затворени путеви"
+      },
+      "nearest_km": {
+        "name": "Удаљеност најближег догађаја"
+      },
+      "nearest_event": {
+        "name": "Најближи догађај"
+      }
+    }
+  }
+}

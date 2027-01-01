@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Wegwerkzaamheden in Frankrijk",
+        "description": "Het punt en de straal om te volgen, hoogstens {max}.",
+        "data": {
+          "name": "Naam",
+          "location": "Gebied"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "De dienst reageert niet. Probeer het later opnieuw.",
+      "radius_too_large": "De straal is te groot: hoogstens {max}."
+    },
+    "abort": {
+      "already_configured": "Al geconfigureerd"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "roadworks_count": {
+        "name": "Actieve wegwerkzaamheden"
+      },
+      "closures_count": {
+        "name": "Afgesloten wegen"
+      },
+      "nearest_km": {
+        "name": "Afstand tot dichtstbijzijnde gebeurtenis"
+      },
+      "nearest_event": {
+        "name": "Dichtstbijzijnde gebeurtenis"
+      }
+    }
+  }
+}

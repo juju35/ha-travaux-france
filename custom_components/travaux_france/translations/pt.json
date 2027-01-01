@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Obras rodoviárias em França",
+        "description": "O ponto e o raio a vigiar, no máximo {max}.",
+        "data": {
+          "name": "Nome",
+          "location": "Zona"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "O serviço não responde. Tente mais tarde.",
+      "radius_too_large": "O raio é demasiado grande: no máximo {max}."
+    },
+    "abort": {
+      "already_configured": "Já configurado"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "roadworks_count": {
+        "name": "Obras em curso"
+      },
+      "closures_count": {
+        "name": "Estradas cortadas"
+      },
+      "nearest_km": {
+        "name": "Distância ao evento mais próximo"
+      },
+      "nearest_event": {
+        "name": "Evento mais próximo"
+      }
+    }
+  }
+}

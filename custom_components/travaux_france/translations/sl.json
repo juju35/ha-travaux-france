@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Dela na cestah v Franciji",
+        "description": "Točka in polmer za spremljanje, največ {max}.",
+        "data": {
+          "name": "Ime",
+          "location": "Območje"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Storitev se ne odziva. Poskusite pozneje.",
+      "radius_too_large": "Polmer je prevelik: največ {max}."
+    },
+    "abort": {
+      "already_configured": "Že nastavljeno"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "roadworks_count": {
+        "name": "Dela v teku"
+      },
+      "closures_count": {
+        "name": "Zaprte ceste"
+      },
+      "nearest_km": {
+        "name": "Razdalja do najbližjega dogodka"
+      },
+      "nearest_event": {
+        "name": "Najbližji dogodek"
+      }
+    }
+  }
+}

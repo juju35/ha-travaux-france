@@ -1,0 +1,18 @@
+{
+  "entity": {
+    "sensor": {
+      "roadworks_count": {
+        "default": "mdi:excavator"
+      },
+      "closures_count": {
+        "default": "mdi:road-variant"
+      },
+      "nearest_km": {
+        "default": "mdi:map-marker-distance"
+      },
+      "nearest_event": {
+        "default": "mdi:traffic-cone"
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lucrări rutiere în Franța",
+        "description": "Punctul și raza de urmărit, cel mult {max}.",
+        "data": {
+          "name": "Nume",
+          "location": "Zonă"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Serviciul nu răspunde. Încercați mai târziu.",
+      "radius_too_large": "Raza este prea mare: cel mult {max}."
+    },
+    "abort": {
+      "already_configured": "Deja configurat"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "roadworks_count": {
+        "name": "Lucrări în curs"
+      },
+      "closures_count": {
+        "name": "Drumuri închise"
+      },
+      "nearest_km": {
+        "name": "Distanța până la cel mai apropiat eveniment"
+      },
+      "nearest_event": {
+        "name": "Cel mai apropiat eveniment"
+      }
+    }
+  }
+}
