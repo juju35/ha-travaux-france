@@ -5,6 +5,7 @@
         "title": "Ceļu darbi Francijā",
         "description": "Vērojamais punkts un rādiuss, ne vairāk kā {max}.",
         "data": {
+          "name": "Nosaukums",
           "location": "Apgabals"
         }
       }

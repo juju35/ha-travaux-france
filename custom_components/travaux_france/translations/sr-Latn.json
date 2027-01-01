@@ -5,6 +5,7 @@
         "title": "Radovi na putu u Francuskoj",
         "description": "Tačka i poluprečnik za praćenje, najviše {max}.",
         "data": {
+          "name": "Naziv",
           "location": "Područje"
         }
       }

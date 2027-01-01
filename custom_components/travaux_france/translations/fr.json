@@ -5,6 +5,7 @@
         "title": "Travaux routiers en France",
         "description": "Le point et le rayon à surveiller, {max} au plus.",
         "data": {
+          "name": "Nom",
           "location": "Zone"
         }
       }

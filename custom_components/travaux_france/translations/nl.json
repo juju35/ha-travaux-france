@@ -5,6 +5,7 @@
         "title": "Wegwerkzaamheden in Frankrijk",
         "description": "Het punt en de straal om te volgen, hoogstens {max}.",
         "data": {
+          "name": "Naam",
           "location": "Gebied"
         }
       }

@@ -5,6 +5,7 @@
         "title": "Obras rodoviárias em França",
         "description": "O ponto e o raio a vigiar, no máximo {max}.",
         "data": {
+          "name": "Nome",
           "location": "Zona"
         }
       }

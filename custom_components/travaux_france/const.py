@@ -11,6 +11,8 @@ EVENTS_URL: Final = (
 ATTRIBUTION: Final = "Bison Futé, national roads open data"
 MAX_BYTES: Final = 30 * 1024 * 1024
 TIMEOUT: Final = 60
+# Seconds the file is kept for the other areas: under the 30 minutes between two updates.
+KEPT: Final = 25 * 60
 
 # The names of DATEX II.
 WORKS: Final = frozenset({"Roadworks", "ConstructionWorks", "MaintenanceWorks"})

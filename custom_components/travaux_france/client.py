@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import Iterator
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from io import BytesIO
 from math import asin, cos, radians, sin, sqrt
@@ -11,8 +13,9 @@ from xml.etree import ElementTree
 
 import aiohttp
 from homeassistant.core import HomeAssistant
+from homeassistant.util.hass_dict import HassKey
 
-from .const import CLOSED, EVENTS_URL, MAX_BYTES, TIMEOUT, WORKS
+from .const import CLOSED, DOMAIN, EVENTS_URL, KEPT, MAX_BYTES, TIMEOUT, WORKS
 
 XSI_TYPE = "{http://www.w3.org/2001/XMLSchema-instance}type"
 
@@ -125,9 +128,26 @@ def summarize(events: list[dict[str, Any]], lat: float, lon: float, radius: floa
     }
 
 
+@dataclass
+class _Country:
+    """The events of the whole country, read once for all the areas."""
+
+    lock: asyncio.Lock = field(default_factory=asyncio.Lock)
+    read_at: float | None = None
+    events: list[dict[str, Any]] = field(default_factory=list)
+
+
+_COUNTRY: HassKey[_Country] = HassKey(DOMAIN)
+
+
 async def fetch_roadworks(
     hass: HomeAssistant, session: aiohttp.ClientSession, lat: float, lon: float, radius: float
 ) -> dict[str, Any]:
-    """The file covers the whole country: it is read outside the event loop."""
-    data = await _read(session, EVENTS_URL)
-    return await hass.async_add_executor_job(lambda: summarize(parse_events(data, datetime.now(UTC)), lat, lon, radius))
+    """What is around a point; the file is asked again after KEPT, and read outside the event loop."""
+    country = hass.data.setdefault(_COUNTRY, _Country())
+    async with country.lock:
+        if country.read_at is None or hass.loop.time() - country.read_at >= KEPT:
+            data = await _read(session, EVENTS_URL)
+            country.events = await hass.async_add_executor_job(parse_events, data, datetime.now(UTC))
+            country.read_at = hass.loop.time()
+    return summarize(country.events, lat, lon, radius)

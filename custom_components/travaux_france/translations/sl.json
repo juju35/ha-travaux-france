@@ -5,6 +5,7 @@
         "title": "Dela na cestah v Franciji",
         "description": "Točka in polmer za spremljanje, največ {max}.",
         "data": {
+          "name": "Ime",
           "location": "Območje"
         }
       }

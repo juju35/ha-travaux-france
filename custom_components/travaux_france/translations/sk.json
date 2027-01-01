@@ -5,6 +5,7 @@
         "title": "Práce na cestách vo Francúzsku",
         "description": "Bod a polomer na sledovanie, najviac {max}.",
         "data": {
+          "name": "Názov",
           "location": "Oblasť"
         }
       }

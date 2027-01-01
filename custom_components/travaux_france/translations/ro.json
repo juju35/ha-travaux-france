@@ -5,6 +5,7 @@
         "title": "Lucrări rutiere în Franța",
         "description": "Punctul și raza de urmărit, cel mult {max}.",
         "data": {
+          "name": "Nume",
           "location": "Zonă"
         }
       }

@@ -5,6 +5,7 @@
         "title": "Vägarbeten i Frankrike",
         "description": "Punkten och radien att bevaka, högst {max}.",
         "data": {
+          "name": "Namn",
           "location": "Område"
         }
       }

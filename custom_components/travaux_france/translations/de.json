@@ -5,6 +5,7 @@
         "title": "Baustellen in Frankreich",
         "description": "Der Punkt und der Radius, höchstens {max}.",
         "data": {
+          "name": "Bezeichnung",
           "location": "Gebiet"
         }
       }

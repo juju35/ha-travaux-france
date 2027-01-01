@@ -63,7 +63,7 @@ Or manually:
 
 Go to **Settings → Devices & services → Add integration** and search for **Roadworks France**.
 
-Place the point on the map and set the radius (up to 100 km, 20 km by default). The point starts on the home set in Home Assistant. Add the integration again to watch another area.
+Give the area a name, place the point on the map and set the radius (up to 100 km, 20 km by default). The point starts on the home set in Home Assistant. Add the integration again to watch another area.
 
 ### Sensors
 
@@ -76,7 +76,7 @@ Place the point on the map and set the radius (up to 100 km, 20 km by default). 
 
 ## How it works
 
-The whole national file (DATEX II) is downloaded and sorted in Home Assistant.
+The whole national file (DATEX II) is downloaded and sorted in Home Assistant, once for all your areas.
 
 Nothing about you is sent: the file is the same for everybody, and the diagnostics do not hold your point.
 

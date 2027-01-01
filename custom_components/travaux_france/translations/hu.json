@@ -5,6 +5,7 @@
         "title": "Útépítések Franciaországban",
         "description": "A figyelt pont és sugár, legfeljebb {max}.",
         "data": {
+          "name": "Név",
           "location": "Terület"
         }
       }

@@ -5,6 +5,7 @@
         "title": "Vejarbejde i Frankrig",
         "description": "Punktet og radiussen, der følges, højst {max}.",
         "data": {
+          "name": "Navn",
           "location": "Område"
         }
       }

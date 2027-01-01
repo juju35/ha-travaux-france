@@ -5,6 +5,7 @@
         "title": "Obras viales en Francia",
         "description": "El punto y el radio que vigilar, {max} como máximo.",
         "data": {
+          "name": "Nombre",
           "location": "Zona"
         }
       }
