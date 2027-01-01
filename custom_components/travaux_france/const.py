@@ -3,7 +3,7 @@
 from typing import Final
 
 DOMAIN: Final = "travaux_france"
-VERSION: Final = "1.0.0"
+VERSION: Final = "1.0.1"
 
 EVENTS_URL: Final = (
     "https://tipi.bison-fute.gouv.fr/bison-fute-ouvert/publicationsDIR/Evenementiel-DIR/grt/RRN/content.xml"
