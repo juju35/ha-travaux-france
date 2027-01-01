@@ -15,20 +15,24 @@
 <p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-travaux-france">star on GitHub ⭐</a><br>
 <a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
 
-Track nearby French roadworks and traffic closures around your home coordinates.
+Roadworks and closures around a point on the national roads of France, from the open data of Bison Futé.
 
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-travaux-france&category=integration)
 
 ## Features
 
-- Active roadworks count, closures count, nearest roadwork distance (km), and nearest event sensors
-- Config flow with home coordinates and radius (km)
-- 30-minute polling with `aiohttp.ClientTimeout(total=15)`
+- **What is under way now**: the works to come and those that are over are left out
+- **Closures apart** from the other works
+- **The nearest event**, with its road and its description
+- **Several areas**: one device per area
+- Update every 30 minutes
+- 22 languages, diagnostics without personal data
 
 ## Prerequisites
 
 - Home Assistant 2025.8.0 or newer
-- Outbound access to `tipi.bison-fute.gouv.fr` (Bison Futé open data)
+- Outbound access to `tipi.bison-fute.gouv.fr` (Bison Futé)
+- A point in France. Only the national roads that the State runs are covered: no motorway under concession, no departmental road, no street
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
@@ -57,9 +61,24 @@ Or manually:
 
 ## Configuration
 
-Add the integration via **Settings → Devices & Services → Add integration → Roadworks France**.
+Go to **Settings → Devices & services → Add integration** and search for **Roadworks France**.
+
+Place the point on the map and set the radius (up to 100 km, 20 km by default). The point starts on the home set in Home Assistant. Add the integration again to watch another area.
+
+### Sensors
+
+| Sensor | Description |
+|---|---|
+| Active roadworks | Number of works under way |
+| Closed roads | Number of closures |
+| Nearest event distance | Distance |
+| Nearest event | Road and description, in French as published |
 
 ## How it works
+
+The whole national file (DATEX II) is downloaded and sorted in Home Assistant.
+
+Nothing about you is sent: the file is the same for everybody, and the diagnostics do not hold your point.
 
 To debug:
 
@@ -73,9 +92,13 @@ logger:
 ## Development
 
 ```bash
+pip install -r requirements_test.txt
 uvx ruff check .
-uv run --with pytest pytest
+uvx ruff format --check .
+pytest
 ```
+
+The CI runs the tests on the latest Home Assistant and on 2025.8.0, the oldest supported.
 
 ### Releasing
 
