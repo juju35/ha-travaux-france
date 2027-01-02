@@ -102,9 +102,14 @@ def parse_events(data: bytes, now: datetime) -> list[dict[str, Any]]:
                     cause.text == "roadMaintenance" for cause in _named(record, "causeType")
                 )
                 is_closed = any(kind.text in CLOSED for kind in _named(record, "roadOrCarriagewayOrLaneManagementType"))
-                if (is_works or is_closed) and (places := list(_places(record))):
+                if is_works or is_closed:
+                    places = list(_places(record))
                     records.append({"works": is_works, "closed": is_closed, "title": _title(record), "places": places})
-            if records:
+            # A record without a place of its own is where the others of its situation are.
+            everywhere = [place for record in records for place in record["places"]]
+            for record in records:
+                record["places"] = record["places"] or everywhere
+            if everywhere:
                 events.append({"records": records})
             situation.clear()
     except ElementTree.ParseError as err:
@@ -122,14 +127,14 @@ def summarize(events: list[dict[str, Any]], lat: float, lon: float, radius: floa
             if distance <= radius:
                 local.append((distance, record))
         if local:
-            distance, closest = min(local, key=lambda item: item[0])
+            local.sort(key=lambda item: item[0])
             near.append(
                 (
-                    distance,
+                    local[0][0],
                     {
                         "works": any(r["works"] for _, r in local),
                         "closed": any(r["closed"] for _, r in local),
-                        "title": closest["title"],
+                        "title": next((r["title"] for _, r in local if r["title"]), ""),
                     },
                 )
             )

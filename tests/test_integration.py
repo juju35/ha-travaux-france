@@ -8,6 +8,7 @@ from homeassistant.const import CONF_LATITUDE, CONF_LOCATION, CONF_LONGITUDE, CO
 from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
+from custom_components.travaux_france.client import summarize
 from custom_components.travaux_france.const import DOMAIN, EVENTS_URL, MAX_RADIUS_M
 from custom_components.travaux_france.diagnostics import async_get_config_entry_diagnostics
 
@@ -147,3 +148,12 @@ async def test_only_local_records_of_one_situation_count(hass, aioclient_mock) -
     assert hass.states.get("sensor.roadworks_closed_roads").state == "0"
     assert hass.states.get("sensor.roadworks_active_roadworks").state == "1"
     assert hass.states.get("sensor.roadworks_nearest_event").state == "N20 · Bridge repair"
+
+
+def test_a_record_without_a_title_or_a_place_is_told_by_the_others() -> None:
+    def record(**more):
+        return {"works": True, "closed": False, "title": "", "places": [(LAT, LON)]} | more
+
+    near = record(title="N20 · Bridge repair", places=[(LAT + 0.01, LON)])
+    found = summarize([{"records": [record(), near]}], LAT, LON, 20000)
+    assert (found["nearest_km"], found["nearest_event"]) == (0.0, "N20 · Bridge repair")
