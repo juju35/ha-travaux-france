@@ -137,3 +137,13 @@ async def test_the_file_is_read_once_for_all_the_areas(hass, aioclient_mock) -> 
     await hass.async_block_till_done()
     assert hass.states.get("sensor.elsewhere_active_roadworks").state == "1"
     assert aioclient_mock.call_count == 1
+
+
+async def test_only_local_records_of_one_situation_count(hass, aioclient_mock) -> None:
+    far = _situation(LANES, 47.0, extra=_kind("roadClosed")).replace("Bridge repair", "Far closure")
+    combined = (far + EVENTS[0] + EVENTS[0]).replace("</situation><situation>", "")
+    aioclient_mock.get(EVENTS_URL, text=ANSWER["text"].replace("".join(EVENTS), combined))
+    await _setup(hass)
+    assert hass.states.get("sensor.roadworks_closed_roads").state == "0"
+    assert hass.states.get("sensor.roadworks_active_roadworks").state == "1"
+    assert hass.states.get("sensor.roadworks_nearest_event").state == "N20 · Bridge repair"
