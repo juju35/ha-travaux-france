@@ -93,9 +93,7 @@ def parse_events(data: bytes, now: datetime) -> list[dict[str, Any]]:
         for _, situation in ElementTree.iterparse(BytesIO(data)):
             if situation.tag.rpartition("}")[2] != "situation":
                 continue
-            works = closed = False
-            title = ""
-            places: list[tuple[float, float]] = []
+            records: list[dict[str, Any]] = []
             for record in _named(situation, "situationRecord"):
                 start, end = _time(record, "overallStartTime"), _time(record, "overallEndTime")
                 if (start and start > now) or (end and end < now) or _text(record, "validityStatus") == "suspended":
@@ -105,11 +103,14 @@ def parse_events(data: bytes, now: datetime) -> list[dict[str, Any]]:
                 )
                 is_closed = any(kind.text in CLOSED for kind in _named(record, "roadOrCarriagewayOrLaneManagementType"))
                 if is_works or is_closed:
-                    works, closed = works or is_works, closed or is_closed
-                    title = title or _title(record)
-                    places += _places(record)
-            if places:
-                events.append({"works": works, "closed": closed, "title": title, "places": places})
+                    places = list(_places(record))
+                    records.append({"works": is_works, "closed": is_closed, "title": _title(record), "places": places})
+            # A record without a place of its own is where the others of its situation are.
+            everywhere = [place for record in records for place in record["places"]]
+            for record in records:
+                record["places"] = record["places"] or everywhere
+            if everywhere:
+                events.append({"records": records})
             situation.clear()
     except ElementTree.ParseError as err:
         raise ApiError("The answer is not XML") from err
@@ -118,8 +119,26 @@ def parse_events(data: bytes, now: datetime) -> list[dict[str, Any]]:
 
 def summarize(events: list[dict[str, Any]], lat: float, lon: float, radius: float) -> dict[str, Any]:
     """What is within the radius, and the nearest of it."""
-    near = [(min(distance_m(lat, lon, *place) for place in event["places"]), event) for event in events]
-    near = sorted((item for item in near if item[0] <= radius), key=lambda item: item[0])
+    near = []
+    for event in events:
+        local = []
+        for record in event["records"]:
+            distance = min(distance_m(lat, lon, *place) for place in record["places"])
+            if distance <= radius:
+                local.append((distance, record))
+        if local:
+            local.sort(key=lambda item: item[0])
+            near.append(
+                (
+                    local[0][0],
+                    {
+                        "works": any(r["works"] for _, r in local),
+                        "closed": any(r["closed"] for _, r in local),
+                        "title": next((r["title"] for _, r in local if r["title"]), ""),
+                    },
+                )
+            )
+    near.sort(key=lambda item: item[0])
     return {
         "roadworks_count": sum(event["works"] for _, event in near),
         "closures_count": sum(event["closed"] for _, event in near),
