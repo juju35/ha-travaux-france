@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.2 - 2027-01-02
 
 ### Fixes
 - Only what is within the radius counts: a closure far away, in the same event as roadworks nearby, no longer does
